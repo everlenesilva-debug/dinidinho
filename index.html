@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Em busca da cidade perdida</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        main {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .passo {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .passo.ativo {
+            display: block;
+            opacity: 1;
+        }
+
+        button {
+            margin: 8px;
+            padding: 10px 20px;
+            border: none;
+            background: #0077cc;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #005fa3;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="passo ativo" id="passo-0">
+            <img src="images.jpeg" alt="Floresta misteriosa">
+            <p>Um dia desses, dentro de um livro da biblioteca da escola, eu descobri uma carta antiga sobre uma cidade perdida, escondida por riquezas e belezas naturais. Nessa carta, a autora deixa algumas pistas para encontrar essa cidade e eu decidi segui-las!</p>
+            <button class="btn-proximo" data-proximo="1">Rio de Janeiro</button>
+            <button class="btn-proximo" data-proximo="2">Pernambuco</button>
+        </div>
+
+        <div class="passo" id="passo-1">
+            <img src="trilha-do-pico-da-tijuca-mirim-caminhadas-ecologicas-rj.webp" alt="Pico da Tijuca">
+            <p>Você começa sua jornada no Rio de Janeiro, subindo o Pico da Tijuca ao amanhecer para encontrar a primeira pista.</p>
+            <button class="btn-proximo" data-proximo="3">Procurar a pista no topo do pico</button>
+            <button class="btn-proximo" data-proximo="4">Desistir e voltar para casa</button>
+        </div>
+
+        <div class="passo" id="passo-2">
+            <img src="olinda-7_1.jpg" alt="Cidade de Olinda" class="Olinda">
+            <p>Em Pernambuco, você visita a histórica cidade de Olinda. Na carta, uma das pistas indica que para localizar a entrada para a cidade perdida você deve procurar a próxima pista em um dos pontos turísticos da cidade. Por qual você começa?</p>
+            <button class="btn-proximo" data-proximo="5">Investigar as igrejas antigas</button>
+            <button class="btn-proximo" data-proximo="6">Explorar as praias próximas</button>
+        </div>
+
+        <div class="passo" id="passo-3">
+            <p>No topo do Pico da Tijuca, você encontra uma inscrição antiga que fala sobre a próxima pista estar escondida em uma caverna misteriosa.</p>
+            <button class="btn-proximo" data-proximo="5">Explorar a caverna</button>
+        </div>
+
+        <div class="passo" id="passo-4">
+            <p>Você decide desistir da aventura e voltar para casa. Talvez a cidade perdida continue escondida para sempre...</p>
+            <button class="btn-proximo" data-proximo="0">Recomeçar</button>
+        </div>
+
+        <div class="passo" id="passo-5">
+            <p>Dentro da caverna, você encontra símbolos misteriosos que indicam que está cada vez mais perto da cidade perdida!</p>
+            <button class="btn-proximo" data-proximo="0">Recomeçar a aventura</button>
+        </div>
+
+        <div class="passo" id="passo-6">
+            <p>Nas praias de Pernambuco, você encontra uma concha marcada com símbolos estranhos. Parece ser mais uma pista para a cidade perdida!</p>
+            <button class="btn-proximo" data-proximo="5">Seguir para a caverna</button>
+        </div>
+    </main>
+
+    <script>
+        const botoes = document.querySelectorAll('.btn-proximo');
+        const passos = document.querySelectorAll('.passo');
+        let historico = [];
+
+        function mostrarPasso(id) {
+            passos.forEach(p => p.classList.remove('ativo'));
+            document.getElementById(id).classList.add('ativo');
+        }
+
+        botoes.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const atual = document.querySelector('.ativo');
+                historico.push(atual.id);
+                const proximoId = 'passo-' + this.dataset.proximo;
+                mostrarPasso(proximoId);
+            });
+        });
+
+        // Voltar com Backspace
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Backspace" && historico.length > 0) {
+                const ultimo = historico.pop();
+                mostrarPasso(ultimo);
+            }
+        });
+    </script>
+</body>
+</html>
